@@ -1,0 +1,21 @@
+tests/integration/test_guest_status_api.py
+  s_9861ebf3bd0566::t_83faa00f0ed2f9 46-48,58-60,66-100,176-192,212-214
+app/routes/guest_api_routes.py
+  s_9861ebf3bd0566::t_83faa00f0ed2f9 57,60-65,68-69
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "677dda3aa8b090ed9f86b0a2e614c935919f6f3d",
+  "prompts": {},
+  "sessions": {
+    "s_9861ebf3bd0566": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1692e-75b1-7511-ba5f-9d5bead05afc",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Louis Scheu <louis.scheu@dfki.de>"
+    }
+  }
+}
