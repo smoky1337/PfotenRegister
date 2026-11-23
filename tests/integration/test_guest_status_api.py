@@ -43,7 +43,9 @@ def test_guest_status_returns_only_public_flags(
         db.session.commit()
 
     response = client.post(
-        "/api/v1/guest-status", json={"code": " Guest-Code-123 "}, headers=api_headers
+        "/api/v1/guest-status",
+        json={"code": " Guest-Code-123 ", "guest_number": " 2026001 "},
+        headers=api_headers,
     )
 
     assert response.status_code == 200
@@ -53,10 +55,47 @@ def test_guest_status_returns_only_public_flags(
 
 def test_unknown_guest_returns_null_active(client, api_headers):
     response = client.post(
-        "/api/v1/guest-status", json={"code": "unknown"}, headers=api_headers
+        "/api/v1/guest-status",
+        json={"code": "unknown", "guest_number": "2026001"},
+        headers=api_headers,
     )
     assert response.status_code == 200
     assert response.get_json() == {"exists": False, "active": None}
+
+
+@pytest.mark.parametrize(
+    "code,guest_number,expected",
+    [
+        ("first-code", "000123", {"exists": True, "active": True}),
+        ("second-code", "000456", {"exists": True, "active": False}),
+        ("first-code", "000456", {"exists": False, "active": None}),
+        ("first-code", "123", {"exists": False, "active": None}),
+        ("first-code", "wrong-number", {"exists": False, "active": None}),
+        ("unknown-code", "000123", {"exists": False, "active": None}),
+        ("unknown-code", "wrong-number", {"exists": False, "active": None}),
+    ],
+)
+def test_code_and_number_must_belong_to_same_guest(client, app, api_headers, code, guest_number, expected):
+    """Reject partial matches without exposing which identifier was correct."""
+    with app.app_context():
+        for guest_code, number, status in [
+            ("first-code", "000123", "active"),
+            ("second-code", "000456", "inactive"),
+        ]:
+            db.session.add(Guest(
+                id=guest_code, number=number, firstname="Private", lastname="Details",
+                member_since=date.today(), created_on=date.today(), updated_on=date.today(),
+                lifecycle_status=status, status=status == "active",
+            ))
+        db.session.commit()
+
+    response = client.post(
+        "/api/v1/guest-status", json={"code": code, "guest_number": guest_number},
+        headers=api_headers,
+    )
+    assert response.status_code == 200
+    assert response.get_json() == expected
+    assert response.headers["Cache-Control"] == "no-store"
 
 
 @pytest.mark.parametrize(
@@ -134,6 +173,23 @@ def test_invalid_payload_is_rejected(client, api_headers, payload):
     assert response.is_json
 
 
+@pytest.mark.parametrize("field", ["code", "guest_number"])
+@pytest.mark.parametrize("value", [None, 123, True, "", " ", "a" * 256])
+def test_both_identifiers_require_valid_strings(client, api_headers, field, value):
+    payload = {"code": "Guest-Code-123", "guest_number": "2026001"}
+    payload[field] = value
+    response = client.post("/api/v1/guest-status", json=payload, headers=api_headers)
+    assert response.status_code == 400
+    assert "active" not in response.get_json()
+
+
+@pytest.mark.parametrize("payload", [{"code": "Guest-Code-123"}, {"guest_number": "2026001"}])
+def test_single_identifier_is_no_longer_sufficient(client, api_headers, payload):
+    response = client.post("/api/v1/guest-status", json=payload, headers=api_headers)
+    assert response.status_code == 400
+    assert "active" not in response.get_json()
+
+
 @pytest.mark.parametrize(
     "body,content_type",
     [("{", "application/json"), ("code=abc", "application/x-www-form-urlencoded")],
@@ -153,7 +209,9 @@ def test_lookup_failure_does_not_expose_internal_details(client, app, api_header
 
         monkeypatch.setattr(db.session, "get", fail_lookup)
         response = client.post(
-            "/api/v1/guest-status", json={"code": "unknown"}, headers=api_headers
+            "/api/v1/guest-status",
+            json={"code": "unknown", "guest_number": "2026001"},
+            headers=api_headers,
         )
     assert response.status_code == 500
     assert response.get_json() == {"error": "Interner Serverfehler."}

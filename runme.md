@@ -28,9 +28,15 @@ http://127.0.0.1:5000
 
 ## Guest status API (draft)
 
-`POST /api/v1/guest-status` accepts `{"code": "GUEST-CODE"}` and requires an
-independent bearer token. Browser login does not grant API access. Codes refer to
-`Guest.id`, not the displayed guest number; surrounding whitespace is ignored.
+`POST /api/v1/guest-status` accepts
+`{"code": "GUEST-CODE", "guest_number": "000123"}` and requires an independent
+bearer token. Browser login does not grant API access. `code` refers to `Guest.id`
+and `guest_number` to `Guest.number` (the displayed guest number). Both must match
+the same guest. Send both as strings to preserve leading zeros; surrounding
+whitespace is ignored.
+
+Compatibility change: code-only requests now return HTTP 400. Calling
+applications must also supply `guest_number`.
 
 Generate a token and its SHA-256 hash locally:
 
@@ -64,20 +70,24 @@ Example with `GUEST_STATUS_API_TOKEN` set in the calling shell:
 curl --request POST https://your-pfotenregister-host/api/v1/guest-status \
   --header "Authorization: Bearer ${GUEST_STATUS_API_TOKEN}" \
   --header 'Content-Type: application/json' \
-  --data '{"code":"GUEST-CODE"}'
+  --data '{"code":"GUEST-CODE","guest_number":"000123"}'
 ```
 
 Responses contain only `exists` and `active`:
 
 | Guest | JSON response |
 | --- | --- |
-| Active | `{"exists":true,"active":true}` |
-| Inactive or staging | `{"exists":true,"active":false}` |
-| Unknown code | `{"exists":false,"active":null}` |
+| Matching code and number, active | `{"exists":true,"active":true}` |
+| Matching code and number, inactive or staging | `{"exists":true,"active":false}` |
+| Unknown code or mismatching number | `{"exists":false,"active":null}` |
+
+`exists` confirms the combination, not the code alone. Incorrect combinations
+return the same response without revealing which identifier was correct. No
+guest number, code or personal details are returned.
 
 These results use HTTP 200. Missing/invalid tokens return 401 with a bearer
-challenge; invalid JSON or an empty, non-string, or overlong code returns 400.
-Codes may contain up to 255 characters after trimming. Responses use
+challenge; invalid JSON or a missing, empty, non-string, or overlong identifier
+returns 400. Each identifier may contain up to 255 characters after trimming. Responses use
 `Cache-Control: no-store`. Errors contain a German `error` message; internal
 exception details are not returned.
 

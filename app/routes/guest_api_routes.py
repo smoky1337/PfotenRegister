@@ -54,13 +54,19 @@ def handle_guest_api_error(error):
 
 @guest_api_bp.post("/guest-status")
 def guest_status():
-    """Expose only existence and active status for an exact guest code."""
+    """Expose status only when the guest code and number match the same guest."""
     payload = request.get_json(silent=True)
     code = payload.get("code") if isinstance(payload, dict) else None
-    if not isinstance(code, str) or not code.strip() or len(code.strip()) > 255:
-        return jsonify(error="Bitte einen gültigen Gast-Code als JSON übergeben."), 400
+    guest_number = payload.get("guest_number") if isinstance(payload, dict) else None
+    if any(
+        not isinstance(value, str) or not value.strip() or len(value.strip()) > 255
+        for value in (code, guest_number)
+    ):
+        return jsonify(error="Bitte Gast-Code und Gastnummer als gültige JSON-Zeichenketten übergeben."), 400
 
     guest = db.session.get(Guest, code.strip())
+    if guest is not None and guest.number != guest_number.strip():
+        guest = None
     return jsonify(
         exists=guest is not None,
         active=guest.status_group == "active" if guest is not None else None,
