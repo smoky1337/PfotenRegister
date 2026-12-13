@@ -26,6 +26,41 @@ The app starts at:
 http://127.0.0.1:5000
 ```
 
+## Public annual retrospective
+
+Each food bank has its own German-language retrospective at
+`https://<food-bank>.pfotenregister.com/wrapped2026`. No login or API token is
+required. The route uses only the database and organization name configured for
+the current deployment; it does not combine data across food banks or take a
+tenant identifier from the URL. No additional hostname or DNS setup is needed
+for existing deployments.
+
+The standalone page includes 2026 food/accessory entry totals, distinct reached
+households, registered animals in those households (dogs, cats, other), monthly
+food entry counts, days with recorded distributions and newly created guest
+profiles. It excludes names, codes, guest numbers, contact details, free text,
+locations, medical and payment data. The main application remains protected.
+
+The period ends at today's date in Europe/Berlin or 31 December 2026, whichever
+is earlier. Future-dated entries are excluded. Before year-end it is labeled a
+provisional retrospective; afterwards its reporting period remains 2026. Totals
+reflect the records currently stored, not an immutable historical snapshot.
+Animal counts describe registered profiles, not verified individual deliveries;
+distribution counts are entries, not food weights or quantities. The page shows
+an honest empty state when no distributions have been recorded.
+
+Charts, icons, styles and scripts are served locally with no analytics or
+third-party font/chart requests. Reduced-motion preferences are respected, and
+the content remains readable without JavaScript. Share controls share only the
+public page URL. Public failures return a generic 503 without database details.
+
+No database migration or new dependency is required. Deploy the updated image
+for each food bank where the page should be available. Test with:
+
+```bash
+uv run pytest tests/integration/test_wrapped2026.py
+```
+
 ## Guest status API (draft)
 
 `POST /api/v1/guest-status` accepts
