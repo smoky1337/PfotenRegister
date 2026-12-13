@@ -1,0 +1,163 @@
+{% macro number(value) -%}{{ '{:,}'.format(value).replace(',', '.') }}{%- endmacro %}
+{% macro icon(name, class_name='') -%}
+<svg class="icon {{ class_name }}" viewBox="0 0 64 64" fill="none" aria-hidden="true"><use href="#icon-{{ name }}"/></svg>
+{%- endmacro %}
+<!doctype html>
+<html lang="de">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Ein Jahr voller Zusammenhalt: der Jahresrückblick 2026 von {{ organization }}. Entdeckt, was wir gemeinsam bewegt haben.">
+    <meta name="theme-color" content="#c9fa58">
+    <title>2026. Gemeinsam mehr bewegt. · {{ organization }}</title>
+    <link rel="icon" href="{{ url_for('static', filename='favicon.ico') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/wrapped2026.css') }}">
+    <script defer src="{{ url_for('static', filename='js/wrapped2026.js') }}"></script>
+</head>
+<body>
+    <a class="skip-link" href="#rueckblick">Zum Jahresrückblick</a>
+    <svg class="icon-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <symbol id="icon-paw" viewBox="0 0 64 64">
+            <ellipse cx="13" cy="24" rx="7" ry="10" transform="rotate(-25 13 24)" fill="currentColor"/>
+            <ellipse cx="26" cy="15" rx="7" ry="10" transform="rotate(-8 26 15)" fill="currentColor"/>
+            <ellipse cx="42" cy="17" rx="7" ry="10" transform="rotate(16 42 17)" fill="currentColor"/>
+            <ellipse cx="53" cy="30" rx="7" ry="10" transform="rotate(32 53 30)" fill="currentColor"/>
+            <path d="M17 45c0-7 9-18 17-18s17 13 17 20c0 12-12 6-17 6s-17 5-17-8Z" fill="currentColor"/>
+        </symbol>
+        <symbol id="icon-bowl" viewBox="0 0 64 64">
+            <path d="M8 29h48l-4 22H12L8 29Z" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M5 51h54M20 19c-6-6 7-7 1-13m12 13c-6-6 7-7 1-13m12 13c-6-6 7-7 1-13" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+            <path d="M25 29c0 10 5 18 12 22" stroke="currentColor" stroke-width="3"/>
+        </symbol>
+        <symbol id="icon-heart" viewBox="0 0 64 64">
+            <path d="M32 54 9 32C-7 15 16-2 32 15 48-2 71 15 55 32L32 54Z" fill="currentColor"/>
+        </symbol>
+        <symbol id="icon-dog" viewBox="0 0 64 64">
+            <path d="m18 15-9 5-4 22 13-6m28-21 9 5 4 22-13-6M18 15c7-6 21-6 28 0v30c0 16-28 16-28 0V15Z" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+            <circle cx="25" cy="30" r="2" fill="currentColor"/><circle cx="39" cy="30" r="2" fill="currentColor"/>
+            <path d="m27 40 5 4 5-4m-5 4v5" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </symbol>
+        <symbol id="icon-cat" viewBox="0 0 64 64">
+            <path d="M12 30V8l16 12h8L52 8v22c10 31-50 31-40 0Z" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+            <path d="m27 38 5 4 5-4m-5 4v6M7 36l14 3M5 47l16-3m36-8-14 3m16 8-16-3" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="23" cy="30" r="2" fill="currentColor"/><circle cx="41" cy="30" r="2" fill="currentColor"/>
+        </symbol>
+        <symbol id="icon-arrow" viewBox="0 0 64 64">
+            <path d="M12 32h40M36 16l16 16-16 16" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </symbol>
+    </svg>
+
+    <header class="site-header">
+        <a class="wordmark" href="{{ url_for('auth.login') }}" aria-label="Zur Pfotenregister-Anmeldung">{{ icon('paw') }}<span>pfotenregister<span class="wordmark-dot">.</span></span></a>
+        <span class="header-edition">Der Jahresrückblick <span class="edition-pill">2026</span></span>
+        <button class="share-button" type="button" aria-label="Rückblick teilen" data-share><span>Rückblick teilen</span>{{ icon('arrow') }}</button>
+    </header>
+
+    <main id="rueckblick">
+        <section class="hero" id="start" aria-labelledby="hero-title" data-chapter="start">
+            <div class="hero-copy">
+                <p class="eyebrow"><span class="status-dot"></span>{{ organization }}</p>
+                <h1 id="hero-title">Kleine Pfoten.<br><span>Große Wirkung.</span></h1>
+                <p class="hero-description">Ein Jahr voller Futter, Fürsorge und Zusammenhalt.<br>Das ist euer 2026. Und das habt ihr bewegt.</p>
+                <a class="round-link" href="#wirkung"><span>Unser Jahr entdecken</span><span class="round-arrow">↓</span></a>
+            </div>
+            <div class="year-art" aria-label="2026 – gemeinsam mehr bewegt">
+                <span class="art-orbit orbit-one"></span><span class="art-orbit orbit-two"></span>
+                <div class="year-disc"><span class="disc-caption">GEMEINSAM MEHR BEWEGT</span><span class="year-top">20</span><span class="year-bottom">26<span class="year-star">✳</span></span><span class="disc-bottom">EUER JAHR IN ZAHLEN</span></div>
+                <span class="paw-sticker">{{ icon('paw') }}</span>
+                <span class="thanks-sticker">Mit Herz.<br>Mit euch.</span>
+                <span class="art-caption">FÜR DIE, DIE AUF UNS ZÄHLEN.</span>
+            </div>
+            <div class="hero-footer"><span>2026 / {{ 'Zwischenstand' if stats.partial else 'Jahresrückblick' }}</span><span>{{ 'Stand: ' ~ stats.as_of if stats.as_of else 'Das Jahr hat noch nicht begonnen' }}</span><a href="#wirkung" aria-label="Weiter zum Rückblick">↓</a></div>
+        </section>
+
+        <div class="ticker" aria-hidden="true"><div class="ticker-track">FÜREINANDER DA. <span>✳</span> NAPF FÜR NAPF. <span>✳</span> GEMEINSAM MEHR. <span>✳</span> FÜREINANDER DA. <span>✳</span> NAPF FÜR NAPF. <span>✳</span> GEMEINSAM MEHR. <span>✳</span></div></div>
+
+        <nav class="chapter-nav" aria-label="Kapitel im Jahresrückblick">
+            <a href="#wirkung" class="is-active">01 <span>Die Wirkung</span></a>
+            <a href="#pfoten">02 <span>Die Pfoten</span></a>
+            <a href="#jahr">03 <span>Der Rhythmus</span></a>
+            <a href="#danke">04 <span>Das seid ihr</span></a>
+            <span class="reading-progress" aria-hidden="true"></span>
+        </nav>
+
+        <section class="impact-section section-space" id="wirkung" aria-labelledby="impact-title" data-chapter="wirkung">
+            <div class="section-heading"><p class="eyebrow">01 / Was zusammenkommt, wenn alle mithelfen</p><h2 id="impact-title">Mehr als Zahlen.<br><span>Ganz schön viel Hilfe.</span></h2></div>
+            {% if not stats.food_count and not stats.accessory_count %}
+            <p class="empty-notice">Unser Rückblick steht noch in den Startlöchern: Für 2026 sind bisher keine Ausgaben dokumentiert. Sobald Einträge vorliegen, füllt sich diese Seite mit Leben.</p>
+            {% endif %}
+            <div class="impact-grid">
+                <article class="food-card reveal">
+                    <div class="card-top"><span class="small-label">DER NAPF BLEIBT NICHT LEER.</span>{{ icon('bowl') }}</div>
+                    <div class="food-number" data-count="{{ stats.food_count }}">{{ number(stats.food_count) }}</div>
+                    <h3>Futterausgaben.<br>So viel steckt dahinter.</h3>
+                    <p>Jeder Eintrag steht für eine dokumentierte Futterausgabe. Und für Menschen, die füreinander da sind.</p>
+                    <span class="card-year" aria-hidden="true">2026</span>
+                </article>
+                <article class="households-card reveal">
+                    <div class="card-top"><span class="small-label">ZUSAMMENHALT ZÄHLT.</span>{{ icon('heart') }}</div>
+                    <div class="metric-number" data-count="{{ stats.household_count }}">{{ number(stats.household_count) }}</div>
+                    <h3>Haushalte erreicht.</h3>
+                    <p>Mit mindestens einer Futter- oder Zubehörausgabe in 2026. Jeden Haushalt zählen wir nur einmal.</p>
+                </article>
+                <article class="extras-card reveal">
+                    <div class="extras-number" data-count="{{ stats.accessory_count }}">{{ number(stats.accessory_count) }}</div>
+                    <div><span class="small-label">AUCH DAS GEHÖRT DAZU.</span><h3>Zubehörausgaben.</h3><p>Kleine Dinge, die den Alltag leichter machen.</p></div>
+                    <span class="extras-star" aria-hidden="true">✳</span>
+                </article>
+            </div>
+        </section>
+
+        <section class="animals-section section-space" id="pfoten" aria-labelledby="animals-title" data-chapter="pfoten">
+            <div class="animals-intro"><p class="eyebrow">02 / Die Hauptrolle? Haben natürlich sie.</p><h2 id="animals-title">Für Fellnasen.<br>Und <span>Federfreunde.</span></h2><p>Unterschiedliche Pfoten, Krallen und Flügel.<br>Ein gemeinsames Ziel: füreinander da sein.</p><div class="animal-total"><strong data-count="{{ stats.animal_count }}">{{ number(stats.animal_count) }}</strong><span>registrierte Tiere in den<br>erreichten Haushalten</span></div><p class="data-note">Gezählt werden die aktuell gespeicherten Tierprofile, die bis zum Datenstand angelegt wurden. Das ist kein Nachweis einzelner Tierversorgungen.</p></div>
+            <div class="species-list">
+                {% for species in stats.species %}
+                <article class="species-card species-{{ loop.index }} reveal">
+                    <span class="species-icon">{{ icon(species.icon) }}</span>
+                    <div class="species-detail"><h3>{{ species.name }}</h3><div class="species-bar" aria-hidden="true"><span style="width: {{ species.percent }}%"></span></div></div>
+                    <div class="species-value"><strong data-count="{{ species.count }}">{{ number(species.count) }}</strong><span>{{ species.percent }} %</span></div>
+                </article>
+                {% endfor %}
+                <p class="species-caption">„Weitere Tiere“ fasst Vögel, Nager, sonstige und nicht zugeordnete Tierarten zusammen.</p>
+            </div>
+        </section>
+
+        <section class="rhythm-section section-space" id="jahr" aria-labelledby="rhythm-title" data-chapter="jahr">
+            <div class="rhythm-header"><div><p class="eyebrow">03 / Viele kleine Momente. Ein großes Ganzes.</p><h2 id="rhythm-title">Euer Jahr hatte<br><span>einen guten Rhythmus.</span></h2></div><span class="chart-legend"><i></i> Futterausgaben pro Monat</span></div>
+            <div class="chart-card reveal">
+                <div class="chart-top"><span>JANUAR — DEZEMBER 2026</span><span>{{ number(stats.food_count) }} Ausgaben insgesamt</span></div>
+                <div class="month-chart" role="list" aria-label="Dokumentierte Futterausgaben je Monat 2026">
+                    {% for month in stats.months %}
+                    <div class="month-column{% if month.future %} is-future{% endif %}{% if month.count and month.count == stats.peak_count %} is-peak{% endif %}" role="listitem" aria-label="{{ month.full_name }}: {{ 'noch nicht im Berichtszeitraum' if month.future else (month.count|string ~ ' Futterausgaben') }}">
+                        <div class="bar-space"><span class="bar-value">{{ '–' if month.future else number(month.count) }}</span><div class="month-bar" style="--bar-height: {{ month.height }}%"></div></div>
+                        <span class="month-name">{{ month.name }}</span>
+                    </div>
+                    {% endfor %}
+                </div>
+                <div class="chart-bottom"><span>{{ 'Bis ' ~ stats.as_of ~ ' · Das Jahr läuft noch.' if stats.partial and stats.as_of else 'Jeder dokumentierte Eintrag zählt.' }}</span><span>Viele Ausgaben. Ein gemeinsames Ziel.</span></div>
+            </div>
+            <div class="rhythm-facts">
+                <article><span class="fact-mark">↗</span><div><strong>{{ number(stats.activity_days) }}</strong><h3>Tage mit dokumentierten Ausgaben</h3><p>Futter und Zubehör gemeinsam, jeden Kalendertag nur einmal gezählt.</p></div></article>
+                <article><span class="fact-mark">✳</span><div>{% if stats.peak_months %}<strong class="peak-name">{{ stats.peak_months[0] if stats.peak_months|length == 1 else 'Gleichauf!' }}</strong><h3>{{ 'Der ausgabestärkste Monat' if stats.peak_months|length == 1 else 'Mehrere Monate teilen sich Platz eins' }}</h3><p>{{ number(stats.peak_count) }} Futterausgaben{{ ' je Monat' if stats.peak_months|length > 1 else '' }}{% if stats.peak_months|length > 1 %}: {{ stats.peak_months|join(', ') }}{% endif %}.</p>{% else %}<strong>Los geht’s.</strong><h3>Platz für euren ersten Höhepunkt</h3><p>Sobald Futterausgaben erfasst sind, wird hier euer stärkster Monat sichtbar.</p>{% endif %}</div></article>
+            </div>
+        </section>
+
+        <section class="thanks-section" id="danke" aria-labelledby="thanks-title" data-chapter="danke">
+            <div class="thanks-graphic" aria-hidden="true">{{ icon('heart') }}{{ icon('paw') }}</div>
+            <p class="eyebrow">04 / Hinter jeder Zahl steht ihr.</p>
+            <h2 id="thanks-title">Ohne euch?<br><span>Nicht dasselbe Jahr.</span></h2>
+            <p>An alle, die tragen, sortieren, organisieren, spenden<br class="desktop-break"> und einfach da sind: Dieser Rückblick gehört euch.</p>
+            <div class="newcomer-pill"><span>+</span><strong>{{ number(stats.new_household_count) }}</strong> neue Gastprofile in 2026</div>
+            <p class="thanks-signature">Danke für euren Einsatz.<br><strong>{{ organization }}</strong></p>
+            <button type="button" class="share-button share-button-dark" data-share>Ein bisschen Zusammenhalt teilen {{ icon('arrow') }}</button>
+        </section>
+
+        <section class="method-section" aria-labelledby="method-title">
+            <div><p class="eyebrow">Gut zu wissen</p><h2 id="method-title">Echte Zahlen.<br>Private Daten bleiben privat.</h2></div>
+            <div class="method-copy"><p>Dieser Rückblick zeigt ausschließlich zusammengefasste Daten von <strong>{{ organization }}</strong> aus der zugehörigen Pfotenregister-Instanz. Namen, Gastnummern, Gastcodes, Kontaktdaten, Einzelverläufe und medizinische oder finanzielle Angaben werden nicht veröffentlicht.</p><p>Zeitraum: {{ '01.01.2026 bis ' ~ stats.as_of if stats.as_of else '2026 · noch keine Daten im Berichtszeitraum' }}. Futter- und Zubehörausgaben sind dokumentierte Einträge, keine Stückzahlen oder Futtermengen. Gelöschte oder nicht erfasste Daten sind nicht enthalten. Die Tierübersicht basiert auf dem aktuellen Bestand der Profile in erreichten Haushalten.</p><p class="method-footnote">Ein Rückblick auf das, was dokumentiert wurde. Und ein Dankeschön für alles, was darüber hinaus passiert.</p></div>
+        </section>
+    </main>
+    <footer class="site-footer"><a class="wordmark" href="{{ url_for('auth.login') }}">{{ icon('paw') }}<span>pfotenregister.</span></a><span>Mit Herz dokumentiert. Gemeinsam bewegt.</span><a href="#start">Zurück nach oben ↑</a></footer>
+    <p class="share-status" role="status" aria-live="polite" id="share-status"></p>
+</body>
+</html>
