@@ -1,0 +1,40 @@
+app/templates/wrapped2026.html
+  s_9861ebf3bd0566::t_79d93828412b7d 1-52,54-163
+  s_9861ebf3bd0566::t_53341742d72c60 53
+app/wrapped.py
+  s_9861ebf3bd0566::t_9f0883437c1357 1-100
+app/static/js/wrapped2026.js
+  s_9861ebf3bd0566::t_f237648d077fb9 1-104
+tests/integration/test_wrapped2026.py
+  s_9861ebf3bd0566::t_5c60c50b2c7f77 45
+  s_9861ebf3bd0566::t_baae67248575af 1-44,46-171
+app/routes/wrapped_routes.py
+  s_9861ebf3bd0566::t_79d93828412b7d 1,10-14,19,44
+  s_9861ebf3bd0566::t_9f0883437c1357 2-9,15-18,20-39
+  s_9861ebf3bd0566::t_0203fb42359ef9 40-43
+app/__init__.py
+  s_9861ebf3bd0566::t_9f0883437c1357 314,327
+app/static/css/wrapped2026.css
+  s_9861ebf3bd0566::t_f237648d077fb9 1-222,224-287
+  s_9861ebf3bd0566::t_532d9f3603f26b 223
+app/templates/wrapped2026_unavailable.html
+  s_9861ebf3bd0566::t_79d93828412b7d 1-12
+runme.md
+  s_9861ebf3bd0566::t_a813a791bb7132 29-63
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "111c20a75da7d871aed85c9f93c2b57a1fb656de",
+  "prompts": {},
+  "sessions": {
+    "s_9861ebf3bd0566": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a1692e-75b1-7511-ba5f-9d5bead05afc",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "Louis Scheu <louis.scheu@dfki.de>"
+    }
+  }
+}
